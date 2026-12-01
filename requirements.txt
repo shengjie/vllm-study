@@ -1,0 +1,8 @@
+# Pinned engine environment (setup-wsl.sh installs this into ~/.venvs/vllm).
+# vLLM 0.34.0 pulled torch 2.14.0+cu130 and the CUDA 13 nvidia wheels; driver 581.80 supports it.
+# sm_75 (RTX 2060) works, via the Triton attention backend (FlashInfer kernels are unavailable here).
+vllm==0.34.0
+
+# bench/ttft_client.py needs httpx. It is already a vLLM dependency, listed explicitly
+# so a future vLLM bump that drops it does not silently break the client.
+httpx
